@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Muslim Screen</title>
+  <meta name="description" content="Privacy Policy for Muslim Screen iOS app." />
+  <meta name="theme-color" content="#E8943A" />
+  <link rel="canonical" href="https://muslimscreen.app/privacy.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="img/app-icon-64.png" />
+  <link rel="apple-touch-icon" href="img/app-icon-180.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nav -->
+  <nav class="nav scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Muslim Screen home">
+        <img src="img/app-icon-64.png" alt="Muslim Screen" width="32" height="32" />
+        Muslim Screen
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="support.html">Support</a></li>
+      </ul>
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-header">
+        <h1 id="legal-title">Privacy Policy</h1>
+        <p id="legal-updated">Last updated: March 4, 2026</p>
+        <div class="lang-switcher">
+          <label for="lang-select">Language:</label>
+          <select id="lang-select">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="id">Bahasa Indonesia</option>
+            <option value="ms">Bahasa Melayu</option>
+            <option value="tr">Türkçe</option>
+            <option value="ur">اردو</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="legal-content" id="legal-body">
+        <!-- English content rendered by default, replaced by JS -->
+        <h2>1. Introduction</h2>
+        <p>Muslim Screen ("we," "us," or "our") operates the Muslim Screen mobile application (the "App"). This Privacy Policy explains how we collect, use, and protect your information when you use our App.</p>
+        <p>By using the App, you agree to the collection and use of information in accordance with this policy.</p>
+
+        <h2>2. Information We Collect</h2>
+
+        <h3>Account Information (Optional)</h3>
+        <p>If you choose to sign in with Apple, we receive your email address and display name. Account creation is entirely optional — the App works fully without an account.</p>
+
+        <h3>Location Data</h3>
+        <p>We request your location to calculate accurate prayer times and Qibla direction for your area. Your location is rounded to approximately 1 km accuracy and is processed locally on your device. We do not store or transmit your precise location to any server.</p>
+
+        <h3>Screen Time / Family Controls</h3>
+        <p>The App uses Apple's Family Controls framework to enable voluntary app blocking. Apple provides only opaque tokens — we cannot see the names or identifiers of apps you choose to block. This data remains entirely on your device under Apple's control.</p>
+
+        <h3>Quran & Dhikr Activity</h3>
+        <p>Your reading progress, bookmarks, dhikr counts, and other activity data are stored locally on your device using iOS encrypted storage (SwiftData). This data is never transmitted to external servers unless you explicitly enable cross-device sync.</p>
+
+        <h3>Purchase Information</h3>
+        <p>Subscriptions and purchases are handled entirely by Apple through StoreKit. We only receive entitlement status (whether you have an active subscription) — we never see your payment details, credit card information, or Apple ID password.</p>
+
+        <h2>3. How We Use Information</h2>
+        <ul>
+          <li>Calculate prayer times and Qibla direction based on your location</li>
+          <li>Track your Quran reading progress and dhikr counts</li>
+          <li>Manage your subscription entitlements</li>
+          <li>Optional: Sync your progress across devices (requires account)</li>
+        </ul>
+
+        <h2>4. Third-Party Services</h2>
+        <ul>
+          <li><strong>Apple Sign-In:</strong> Used for optional account creation. Subject to <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">Apple's Privacy Policy</a>.</li>
+          <li><strong>Supabase:</strong> Used for optional backend sync if you create an account. Data is encrypted in transit (TLS) and at rest.</li>
+        </ul>
+        <p>We do <strong>not</strong> use any advertising SDKs, analytics SDKs, or tracking frameworks. There are no ads in the App.</p>
+
+        <h2>5. Data Storage & Security</h2>
+        <p>All local data is stored using iOS encrypted storage (SwiftData) on your device. If you opt into cloud sync, data is transmitted via TLS and stored in Supabase with encryption at rest. Subscription data is managed securely by Apple's StoreKit framework.</p>
+
+        <h2>6. Your Rights & Controls</h2>
+        <ul>
+          <li>Use the App without creating an account</li>
+          <li>Delete your account and all associated data at any time from Settings</li>
+          <li>Revoke location permissions from iOS Settings</li>
+          <li>Remove app blocking at any time from the App's Settings</li>
+          <li>Request a copy of your data by contacting us</li>
+        </ul>
+
+        <h2>7. Children's Privacy</h2>
+        <p>Muslim Screen is rated 13+ on the App Store. We do not knowingly collect personal information from children under 13. If you believe a child under 13 has provided us with personal information, please contact us and we will delete it promptly.</p>
+
+        <h2>8. GDPR Rights (EU Users)</h2>
+        <p>If you are located in the European Union, you have the following rights under the General Data Protection Regulation (GDPR):</p>
+        <ul>
+          <li><strong>Right of Access:</strong> Request a copy of your personal data</li>
+          <li><strong>Right to Rectification:</strong> Request correction of inaccurate data</li>
+          <li><strong>Right to Erasure:</strong> Request deletion of your personal data</li>
+          <li><strong>Right to Data Portability:</strong> Receive your data in a portable format</li>
+        </ul>
+        <p>To exercise any of these rights, contact us at <a href="mailto:contact@muslimscreen.app">contact@muslimscreen.app</a>.</p>
+
+        <h2>9. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Changes will be communicated through an app update. We encourage you to review this page periodically for the latest information on our privacy practices.</p>
+
+        <h2>10. Contact Us</h2>
+        <p>If you have questions about this Privacy Policy, please contact us:</p>
+        <ul>
+          <li>Email: <a href="mailto:contact@muslimscreen.app">contact@muslimscreen.app</a></li>
+          <li>Website: <a href="https://muslimscreen.app">https://muslimscreen.app</a></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+          <li><a href="support.html" data-i18n="footer_support">Support</a></li>
+          <li><a href="mailto:contact@muslimscreen.app" data-i18n="footer_contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy" data-i18n="footer_copy">&copy; 2026 Muslim Screen. All rights reserved.</p>
+      </div>
+      <p class="footer-tagline" data-i18n="footer_tagline">Made with love for the Ummah</p>
+    </div>
+  </footer>
+
+  <script src="js/translations-global.js"></script>
+  <script src="js/translations-privacy.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

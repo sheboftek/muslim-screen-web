@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muslim Screen — Turn Your Screen Time into Quran Time</title>
+  <meta name="description" content="Muslim Screen helps you build a daily Quran habit by requiring Quran reading before accessing your most-used apps. Available on iOS." />
+  <meta name="theme-color" content="#E8943A" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="canonical" href="https://muslimscreen.app/" />
+  <link rel="icon" type="image/png" href="img/app-icon-64.png" />
+  <link rel="apple-touch-icon" href="img/app-icon-180.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Muslim Screen — Read Before You Scroll" />
+  <meta property="og:description" content="Turn your screen time into Quran time. Build a daily Quran habit with intelligent app blocking." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://muslimscreen.app/" />
+  <meta property="og:image" content="https://muslimscreen.app/img/app-icon-512.png" />
+
+  <!-- Google Fonts: Amiri for Arabic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Stars Background -->
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- ═══════════════════════════════════════════
+       Navigation
+       ═══════════════════════════════════════════ -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Muslim Screen home">
+        <img src="img/app-icon-64.png" alt="Muslim Screen" width="32" height="32" />
+        Muslim Screen
+      </a>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#features" data-i18n="nav_features">Features</a></li>
+        <li><a href="#how-it-works" data-i18n="nav_how">How It Works</a></li>
+        <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+        <li class="nav-lang">
+          <select id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="id">Indonesia</option>
+            <option value="ms">Melayu</option>
+            <option value="tr">Türkçe</option>
+            <option value="ur">اردو</option>
+          </select>
+        </li>
+        <li>
+          <a href="#download" class="nav-cta">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+            </svg>
+            <span data-i18n="nav_download">Download</span>
+          </a>
+        </li>
+      </ul>
+
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        &#9776;
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+       Hero
+       ═══════════════════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-content">
+      <img src="img/app-icon-180.png" alt="Muslim Screen App Icon" class="hero-icon" width="120" height="120" />
+      <h1 data-i18n-html="hero_title">Read Before<br/>You <span>Scroll</span></h1>
+      <p data-i18n="hero_subtitle">Turn your screen time into Quran time. Muslim Screen helps you build a daily habit by reading Quran before accessing your most-used apps.</p>
+      <a href="#download" class="hero-badge-placeholder" id="download">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+        </svg>
+        <span data-i18n="hero_cta">Download on the App Store</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       Features
+       ═══════════════════════════════════════════ -->
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-label fade-in" data-i18n="features_label">Features</p>
+      <h2 class="section-title fade-in" data-i18n="features_title">Everything You Need for Your Deen</h2>
+      <p class="section-subtitle fade-in" data-i18n="features_subtitle">A complete Islamic companion designed to strengthen your connection with the Quran and your daily worship.</p>
+
+      <div class="features-grid">
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128214;</div>
+          <h3 data-i18n="feat_quran_t">Daily Quran Ayah</h3>
+          <p data-i18n="feat_quran_d">Start every day with a beautiful ayah from the Quran, displayed in Arabic with translation in your language.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128336;</div>
+          <h3 data-i18n="feat_prayer_t">Prayer Times & Qibla</h3>
+          <p data-i18n="feat_prayer_d">Accurate prayer times based on your location with a built-in Qibla compass to always know the direction.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128737;</div>
+          <h3 data-i18n="feat_block_t">App Blocking</h3>
+          <p data-i18n="feat_block_d">Choose apps to block until you read your daily Quran portion. Turn screen time into Quran time.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128588;</div>
+          <h3 data-i18n="feat_dhikr_t">Dhikr Counter</h3>
+          <p data-i18n="feat_dhikr_d">Track your daily adhkar with a beautiful counter. Set goals and build a consistent dhikr habit.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128220;</div>
+          <h3 data-i18n="feat_reader_t">Full Quran Reader</h3>
+          <p data-i18n="feat_reader_d">Read the complete Quran with audio from renowned reciters. Bookmark your progress and continue where you left off.</p>
+        </div>
+        <div class="feature-card fade-in">
+          <div class="feature-icon">&#128197;</div>
+          <h3 data-i18n="feat_widget_t">Widgets & Hijri Calendar</h3>
+          <p data-i18n="feat_widget_d">Beautiful home screen widgets showing prayer times, daily ayah, and the Hijri date at a glance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       How It Works
+       ═══════════════════════════════════════════ -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <p class="section-label fade-in" data-i18n="how_label">How It Works</p>
+      <h2 class="section-title fade-in" data-i18n="how_title">Three Simple Steps</h2>
+      <p class="section-subtitle fade-in" data-i18n="how_subtitle">Building a Quran habit has never been easier.</p>
+
+      <div class="steps">
+        <div class="step fade-in">
+          <div class="step-number">1</div>
+          <h3 data-i18n="step1_t">Choose Your Apps</h3>
+          <p data-i18n="step1_d">Select which apps you want to block — social media, games, or any app that takes your time.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-number">2</div>
+          <h3 data-i18n="step2_t">Read to Unlock</h3>
+          <p data-i18n="step2_d">When you try to open a blocked app, you'll be asked to read a portion of Quran first.</p>
+        </div>
+        <div class="step fade-in">
+          <div class="step-number">3</div>
+          <h3 data-i18n="step3_t">Build the Habit</h3>
+          <p data-i18n="step3_d">Over time, you naturally develop a daily Quran habit and reduce mindless scrolling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       Quran Showcase
+       ═══════════════════════════════════════════ -->
+  <section class="quran-showcase">
+    <div class="container">
+      <div class="quran-showcase-glow" aria-hidden="true"></div>
+      <div class="quran-card fade-in">
+        <p class="quran-arabic">
+          &#1573;&#1616;&#1606;&#1617;&#1614; &#1607;&#1648;&#1584;&#1614;&#1575; &#1649;&#1604;&#1618;&#1602;&#1615;&#1585;&#1618;&#1569;&#1614;&#1575;&#1606;&#1614; &#1610;&#1614;&#1607;&#1618;&#1583;&#1616;&#1609; &#1604;&#1616;&#1604;&#1617;&#1614;&#1578;&#1616;&#1609; &#1607;&#1616;&#1609;&#1614; &#1571;&#1614;&#1602;&#1618;&#1608;&#1614;&#1605;&#1615;
+        </p>
+        <p class="quran-translation" data-i18n="quran_translation">"Indeed, this Quran guides to that which is most suitable."</p>
+        <p class="quran-reference" data-i18n="quran_ref">Surah Al-Isra' (17:9)</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       Pricing
+       ═══════════════════════════════════════════ -->
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <p class="section-label fade-in" data-i18n="pricing_label">Pricing</p>
+      <h2 class="section-title fade-in" data-i18n="pricing_title">Invest in Your Akhirah</h2>
+      <p class="section-subtitle fade-in" data-i18n="pricing_subtitle">Choose the plan that works best for you. All plans include every feature.</p>
+
+      <div class="pricing-grid">
+        <!-- Monthly -->
+        <div class="pricing-card fade-in">
+          <h3 data-i18n="plan_monthly">Monthly</h3>
+          <div class="pricing-price">$3.99<span data-i18n="per_mo">/mo</span></div>
+          <p class="pricing-note" data-i18n="monthly_note">Billed monthly, cancel anytime</p>
+          <ul class="pricing-features">
+            <li data-i18n="pf_quran">Full Quran with audio</li>
+            <li data-i18n="pf_block">App blocking</li>
+            <li data-i18n="pf_dhikr">Adhkar & dhikr counter</li>
+            <li data-i18n="pf_track">Progress tracking</li>
+            <li data-i18n="pf_widgets">All widgets</li>
+            <li data-i18n="pf_updates">All future updates</li>
+          </ul>
+          <a href="#download" class="pricing-cta secondary" data-i18n="cta_start">Get Started</a>
+        </div>
+
+        <!-- Annual (Featured) -->
+        <div class="pricing-card featured fade-in">
+          <div class="pricing-badge" data-i18n="badge_best">Best Value</div>
+          <h3 data-i18n="plan_annual">Annual</h3>
+          <div class="pricing-price">$29.99<span data-i18n="per_yr">/yr</span></div>
+          <p class="pricing-note" data-i18n="annual_note">7-day free trial, then billed annually</p>
+          <ul class="pricing-features">
+            <li data-i18n="pf_quran">Full Quran with audio</li>
+            <li data-i18n="pf_block">App blocking</li>
+            <li data-i18n="pf_dhikr">Adhkar & dhikr counter</li>
+            <li data-i18n="pf_track">Progress tracking</li>
+            <li data-i18n="pf_widgets">All widgets</li>
+            <li data-i18n="pf_updates">All future updates</li>
+          </ul>
+          <a href="#download" class="pricing-cta primary" data-i18n="cta_trial">Start Free Trial</a>
+        </div>
+
+        <!-- Lifetime -->
+        <div class="pricing-card fade-in">
+          <h3 data-i18n="plan_lifetime">Lifetime</h3>
+          <div class="pricing-price">$79.99</div>
+          <p class="pricing-note" data-i18n="lifetime_note">One-time payment, forever access</p>
+          <ul class="pricing-features">
+            <li data-i18n="pf_quran">Full Quran with audio</li>
+            <li data-i18n="pf_block">App blocking</li>
+            <li data-i18n="pf_dhikr">Adhkar & dhikr counter</li>
+            <li data-i18n="pf_track">Progress tracking</li>
+            <li data-i18n="pf_widgets">All widgets</li>
+            <li data-i18n="pf_updates">All future updates</li>
+          </ul>
+          <a href="#download" class="pricing-cta secondary" data-i18n="cta_lifetime">Get Lifetime</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       FAQ
+       ═══════════════════════════════════════════ -->
+  <section class="faq" id="faq">
+    <div class="container">
+      <p class="section-label fade-in" data-i18n="faq_label">FAQ</p>
+      <h2 class="section-title fade-in" data-i18n="faq_title">Frequently Asked Questions</h2>
+
+      <div class="faq-list">
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq1_q">How does app blocking work?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq1_a">Muslim Screen uses Apple's Screen Time API (Family Controls) to place a shield over your selected apps. When you try to open a blocked app, you'll be redirected to read Quran. Once you complete your reading, the apps are unlocked for a cooldown period. The blocking is completely voluntary — you can remove it anytime from Settings.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq2_q">Is my data private and secure?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq2_a">Absolutely. Your Quran reading progress, dhikr counts, and bookmarks are stored locally on your device using encrypted iOS storage. We cannot see which apps you block — Apple's Family Controls uses opaque tokens. We have no ads, no analytics SDKs, and no tracking. Your data stays yours.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq3_q">Do I need an account to use the app?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq3_a">No. Muslim Screen works fully offline without an account. Creating an account (via Apple Sign-In) is optional and only needed if you want to sync your progress across devices in the future.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq4_q">What languages are supported?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq4_a">The app is fully localized in 9 languages: English, Arabic, German, Spanish, French, Indonesian, Malay, Turkish, and Urdu. The Quran text is always displayed in Arabic with translations available in multiple languages.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq5_q">Which Quran translation is used?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq5_a">We use the Sahih International English translation, one of the most widely accepted and accurate translations of the Quran. The Arabic text is displayed in the beautiful Amiri typeface.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq6_q">How do I cancel my subscription?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq6_a">You can cancel your subscription anytime through your iPhone's Settings > Apple ID > Subscriptions > Muslim Screen. Cancellation must be done at least 24 hours before the next renewal date. You'll continue to have access until the end of your current billing period.</p></div>
+        </div>
+        <div class="faq-item fade-in">
+          <button class="faq-question" aria-expanded="false">
+            <span data-i18n="faq7_q">Is the app available on Android?</span>
+            <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+          <div class="faq-answer"><p data-i18n="faq7_a">Muslim Screen is currently available only on iPhone (iOS). We're focused on delivering the best possible experience on iOS first. An Android version may be considered in the future based on demand.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+       Footer
+       ═══════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+          <li><a href="support.html" data-i18n="footer_support">Support</a></li>
+          <li><a href="mailto:contact@muslimscreen.app" data-i18n="footer_contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy" data-i18n="footer_copy">&copy; 2026 Muslim Screen. All rights reserved.</p>
+      </div>
+      <p class="footer-tagline" data-i18n="footer_tagline">Made with love for the Ummah</p>
+    </div>
+  </footer>
+
+  <script src="js/translations-global.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

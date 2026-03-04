@@ -1,0 +1,9 @@
+{
+  "name": "Muslim Screen",
+  "short_name": "Muslim Screen",
+  "description": "Turn your screen time into Quran time",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0A0A10",
+  "theme_color": "#E8943A"
+}

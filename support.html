@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Support — Muslim Screen</title>
+  <meta name="description" content="Get help with Muslim Screen. Contact us, FAQs, and common troubleshooting." />
+  <meta name="theme-color" content="#E8943A" />
+  <link rel="canonical" href="https://muslimscreen.app/support.html" />
+  <link rel="icon" type="image/png" href="img/app-icon-64.png" />
+  <link rel="apple-touch-icon" href="img/app-icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <canvas id="stars-canvas" aria-hidden="true"></canvas>
+
+  <!-- Nav -->
+  <nav class="nav scrolled" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="/" class="nav-logo" aria-label="Muslim Screen home">
+        <img src="img/app-icon-64.png" alt="Muslim Screen" width="32" height="32" />
+        Muslim Screen
+      </a>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="terms.html">Terms</a></li>
+        <li class="nav-lang">
+          <select id="lang-select" aria-label="Language">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="id">Indonesia</option>
+            <option value="ms">Melayu</option>
+            <option value="tr">Türkçe</option>
+            <option value="ur">اردو</option>
+          </select>
+        </li>
+      </ul>
+      <button class="nav-mobile-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Content -->
+  <main class="legal-page">
+    <div class="container">
+      <div class="legal-header">
+        <h1 data-i18n="support_title">Support</h1>
+        <p data-i18n="support_subtitle">We're here to help. Find answers below or reach out to us directly.</p>
+      </div>
+
+      <!-- Contact Card -->
+      <div class="support-cards" style="margin-bottom: var(--sp-3xl);">
+        <div class="support-card" style="text-align: center; grid-column: 1 / -1; max-width: 480px; margin: 0 auto;">
+          <div style="font-size: 2.5rem; margin-bottom: var(--sp-md);">&#9993;</div>
+          <h3 data-i18n="support_contact_title">Contact Us</h3>
+          <p data-i18n="support_contact_desc">For any questions, bug reports, or feedback, email us at:</p>
+          <p style="margin-top: var(--sp-md);">
+            <a href="mailto:contact@muslimscreen.app" style="font-size: 1.125rem; font-weight: 600;">contact@muslimscreen.app</a>
+          </p>
+          <p style="margin-top: var(--sp-sm); color: var(--caption); font-size: 0.875rem;" data-i18n="support_contact_note">We typically respond within 24 hours.</p>
+        </div>
+      </div>
+
+      <!-- Help Topics -->
+      <h2 class="section-title" style="font-size: 1.5rem; margin-bottom: var(--sp-xl);" data-i18n="support_help_title">Common Help Topics</h2>
+
+      <div class="support-cards">
+        <div class="support-card">
+          <h3 data-i18n="support_cancel_t">How to Cancel Subscription</h3>
+          <p data-i18n="support_cancel_d">Open your iPhone Settings > tap your Apple ID at the top > Subscriptions > find Muslim Screen > tap Cancel Subscription. You'll keep access until the end of your billing period.</p>
+        </div>
+
+        <div class="support-card">
+          <h3 data-i18n="support_prayer_t">Change Prayer Calculation Method</h3>
+          <p data-i18n="support_prayer_d">In the app, go to Settings > Prayer Times > Calculation Method. Choose from options like Muslim World League, ISNA, Egyptian Authority, Umm Al-Qura, and more based on your region.</p>
+        </div>
+
+        <div class="support-card">
+          <h3 data-i18n="support_blocking_t">How to Disable App Blocking</h3>
+          <p data-i18n="support_blocking_d">Open the app > go to Settings > App Blocking > toggle off Enable Blocking. You can also change which apps are blocked or adjust the cooldown period.</p>
+        </div>
+
+        <div class="support-card">
+          <h3 data-i18n="support_restore_t">Restore Purchases</h3>
+          <p data-i18n="support_restore_d">If your subscription isn't recognized, open the app > Settings > scroll down and tap Restore Purchases. Make sure you're signed in with the same Apple ID used to purchase.</p>
+        </div>
+
+        <div class="support-card">
+          <h3 data-i18n="support_accuracy_t">Prayer Times Not Accurate</h3>
+          <p data-i18n="support_accuracy_d">Ensure Location Services are enabled for Muslim Screen in iPhone Settings > Privacy > Location Services. The app needs your location to calculate prayer times for your area.</p>
+        </div>
+
+        <div class="support-card">
+          <h3 data-i18n="support_qibla_t">Qibla Compass Issues</h3>
+          <p data-i18n="support_qibla_d">If the compass seems inaccurate, calibrate your iPhone's magnetometer by moving it in a figure-8 pattern. Also ensure there are no magnetic objects nearby that could interfere.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Link -->
+      <div style="text-align: center; margin-top: var(--sp-3xl);">
+        <p style="color: var(--body); margin-bottom: var(--sp-md);" data-i18n="support_more">Have more questions?</p>
+        <a href="/#faq" class="btn-home" data-i18n="support_faq_link">View Full FAQ</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <ul class="footer-links">
+          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="terms.html" data-i18n="footer_terms">Terms of Service</a></li>
+          <li><a href="support.html" data-i18n="footer_support">Support</a></li>
+          <li><a href="mailto:contact@muslimscreen.app" data-i18n="footer_contact">Contact</a></li>
+        </ul>
+        <p class="footer-copy" data-i18n="footer_copy">&copy; 2026 Muslim Screen. All rights reserved.</p>
+      </div>
+      <p class="footer-tagline" data-i18n="footer_tagline">Made with love for the Ummah</p>
+    </div>
+  </footer>
+
+  <script src="js/translations-global.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
